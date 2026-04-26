@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이미지 WebP 변환기 - 무료 온라인 도구</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+    <nav class="p-5">
+        <a href="index.html" class="text-blue-600 font-bold">← 홈으로 돌아가기</a>
+    </nav>
+
+    <main class="max-w-2xl mx-auto px-5 py-10">
+        <h1 class="text-3xl font-bold mb-6 text-center">🖼️ 이미지 → WebP 변환기</h1>
+        
+        <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 text-center">
+            <p class="text-gray-500 mb-6 text-sm">이미지를 업로드하면 즉시 WebP 형식으로 변환합니다.</p>
+            
+            <input type="file" id="imageInput" accept="image/*" class="hidden">
+            <label for="imageInput" class="cursor-pointer inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl transition mb-6">
+                파일 선택하기
+            </label>
+
+            <div id="previewContainer" class="hidden">
+                <canvas id="canvas" class="hidden"></canvas>
+                <p class="text-sm text-gray-400 mb-4">변환이 완료되었습니다!</p>
+                <a id="downloadBtn" class="inline-block bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-xl transition">
+                    WebP 다운로드
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const imageInput = document.getElementById('imageInput');
+        const canvas = document.getElementById('canvas');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const previewContainer = document.getElementById('previewContainer');
+
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+
+                    // WebP로 변환
+                    const webpData = canvas.toDataURL('image/webp');
+                    downloadBtn.href = webpData;
+                    downloadBtn.download = file.name.split('.')[0] + '.webp';
+                    previewContainer.classList.remove('hidden');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+</html>

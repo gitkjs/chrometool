@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모두의 유틸리티 - 무료 온라인 도구 모음</title>
+    <!-- Tailwind CSS: 디자인을 깔끔하게 만들어주는 라이브러리 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <!-- 상단 헤더 -->
+    <header class="bg-white border-b border-slate-200 py-12 px-5">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-blue-600 mb-4">
+                모두의 유틸리티 허브
+            </h1>
+            <p class="text-lg text-slate-500">
+                별도의 설치나 가입 없이, 브라우저에서 즉시 실행되는 유용한 도구들을 만나보세요.
+            </p>
+        </div>
+    </header>
+
+    <!-- 메인 도구 영역 -->
+    <main class="max-w-5xl mx-auto px-5 py-16">
+        <h2 class="text-2xl font-bold mb-10 text-slate-800">사용 가능한 도구들</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- 도구 1: 글자수 세기 -->
+            <div onclick="location.href='counter.html'" class="tool-card bg-white p-8 rounded-3xl shadow-sm border border-slate-200 cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-blue-300">
+                <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-3xl mb-6">✍️</div>
+                <h3 class="text-xl font-bold mb-3">글자수 세기</h3>
+                <p class="text-slate-500 leading-relaxed">
+                    자기소개서나 과제 제출 전, 공백 포함/제외 글자수와 단어 수를 실시간으로 체크하세요.
+                </p>
+            </div>
+
+            <!-- 도구 2: 이미지 WebP 변환 -->
+            <div onclick="location.href='image.html'" class="tool-card bg-white p-8 rounded-3xl shadow-sm border border-slate-200 cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-green-300">
+                <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center text-3xl mb-6">🖼️</div>
+                <h3 class="text-xl font-bold mb-3">이미지 변환 (WebP)</h3>
+                <p class="text-slate-500 leading-relaxed">
+                    일반 이미지를 웹에 최적화된 WebP 포맷으로 변환하여 용량을 줄이고 속도를 높이세요.
+                </p>
+            </div>
+
+            <!-- 도구 3: 로또 번호 생성 -->
+            <div onclick="location.href='lotto.html'" class="tool-card bg-white p-8 rounded-3xl shadow-sm border border-slate-200 cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-yellow-300">
+                <div class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center text-3xl mb-6">🍀</div>
+                <h3 class="text-xl font-bold mb-3">로또 번호 생성기</h3>
+                <p class="text-slate-500 leading-relaxed">
+                    오늘의 행운을 점쳐보세요. 랜덤 알고리즘을 통해 6개의 행운 숫자를 뽑아드립니다.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 하단 영역 -->
+    <footer class="bg-white border-t border-slate-200 py-12 mt-20">
+        <div class="max-w-5xl mx-auto px-5 text-center">
+            <p class="text-slate-400 text-sm">
+                &copy; 2024 모두의 유틸리티. All rights reserved. <br>
+                본 사이트에서 제공하는 모든 도구는 사용자 기기 내에서 처리되며 파일을 저장하지 않습니다.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
